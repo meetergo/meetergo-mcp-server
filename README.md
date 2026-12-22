@@ -69,13 +69,12 @@ scheduling-only token cannot read your knowledge base.
 
 ### Signing in instead of pasting a token
 
-OAuth sign-in is live on the hosted endpoint. Discovery is published at
-`/.well-known/oauth-protected-resource` (RFC 9728), so a capable client can
-start the flow from the MCP URL. Clients are pre-registered rather than created
-through dynamic client registration. For a Claude custom connector, enter the
-public client id `mcp-claude` under Advanced settings and leave the client secret
-blank. The directory clients for Claude and ChatGPT are configured with their
-respective providers.
+- **ChatGPT**. Open the [official meetergo plugin](https://chatgpt.com/plugins/plugin_asdk_app_6a79cc2cc9488191b9d3650d0ff627f2), choose **Connect** and sign in. If connected, use **Try in chat**.
+- **Claude**. Open [Plugins](https://claude.ai/plugins) and choose **Add → Add custom connector**. Enter `https://mcp.meetergo.com/mcp` and choose **Continue**. Select **OAuth → Your own OAuth client**, enter `mcp-claude` and leave the secret blank. Choose **Add**, then **Connect** if prompted.
+
+Review the requested access in the browser. The hosted endpoint publishes
+`/.well-known/oauth-protected-resource` (RFC 9728) and uses pre-registered clients.
+Automatic client registration (DCR) is unsupported.
 
 #### Cursor and Grok Bot
 
